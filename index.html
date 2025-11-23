@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Ashish weds Dfigure</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg1: #ff9a9e;
+      --bg2: #fad0c4;
+      --bg3: #fbc2eb;
+      --bg4: #a6c1ee;
+      --card-bg: rgba(255, 255, 255, 0.14);
+      --card-border: rgba(255, 255, 255, 0.5);
+      --accent: #ff4b7d;
+      --text-main: #ffffff;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(-45deg, var(--bg1), var(--bg2), var(--bg3), var(--bg4));
+      background-size: 400% 400%;
+      animation: backgroundFlow 16s ease infinite;
+      overflow: hidden;
+      color: var(--text-main);
+    }
+
+    /* Floating Hearts */
+    .floating-hearts {
+      position: fixed; inset: 0; pointer-events: none; z-index: -1;
+    }
+    .heart {
+      position: absolute; width: 16px; height: 16px;
+      background: rgba(255,255,255,0.9);
+      transform: rotate(45deg);
+      border-radius: 4px;
+      animation: floatUp 10s linear infinite;
+    }
+    .heart::before, .heart::after {
+      content: ""; position: absolute; width: 16px; height: 16px;
+      background: inherit; border-radius: 50%;
+    }
+    .heart::before { top: -8px; left: 0; }
+    .heart::after { left: -8px; top: 0; }
+    /* Heart Random Delays */
+    .heart:nth-child(1){ left:6%; animation-duration:12s; }
+    .heart:nth-child(2){ left:18%; animation-delay:2s; }
+    .heart:nth-child(3){ left:34%; animation-duration:9s; }
+    .heart:nth-child(4){ left:50%; animation-delay:1s; }
+    .heart:nth-child(5){ left:72%; animation-duration:13s; }
+    .heart:nth-child(6){ left:88%; animation-delay:3s; }
+
+    .card {
+      width: min(420px, 92vw);
+      padding: 28px;
+      border-radius: 22px;
+      border: 1px solid var(--card-border);
+      background: var(--card-bg);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 16px 42px rgba(0,0,0,0.4);
+      opacity: 0;
+      transform: translateY(40px);
+      animation: cardIn 1s ease-out forwards;
+      text-align: center;
+    }
+
+    /* Guest Name */
+    .guest {
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: #fff;
+      opacity: 0;
+      animation: fadeSlide 1s ease-out forwards 0.6s;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .tag {
+      display: inline-block;
+      background: rgba(0,0,0,0.25);
+      border-radius: 20px;
+      padding: 6px 14px;
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      animation: tagFloat 3s infinite ease-in-out alternate;
+    }
+
+    .name-script {
+      font-family: 'Great Vibes', cursive;
+      font-size: 3rem;
+      background: linear-gradient(120deg,#fff,#ffe5f4,#ffdaff);
+      background-size: 200% 200%;
+      -webkit-background-clip: text;
+      color: transparent;
+      animation: shimmer 4s infinite linear;
+      margin-top: 18px;
+    }
+
+    .ampersand {
+      margin: 6px 0;
+      font-size: 0.9rem;
+      letter-spacing: 0.4em;
+      opacity: 0.9;
+    }
+
+    .date-location {
+      font-size: 0.85rem;
+      opacity: 0.9;
+      margin-top: 10px;
+    }
+
+    .divider {
+      width: 60%;
+      height: 1px;
+      background: linear-gradient(to right, transparent, #fff, transparent);
+      margin: 18px auto;
+      position: relative;
+      overflow: visible;
+    }
+    .divider::after {
+      content: "💍";
+      position: absolute;
+      left: 50%; top: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 1.1rem;
+    }
+
+    .message {
+      font-size: 0.9rem;
+      line-height: 1.6;
+      opacity: 0.92;
+      margin-top: 4px;
+    }
+
+    .cta button {
+      margin-top: 20px;
+      padding: 10px 26px;
+      font-size: 0.82rem;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 700;
+      background: #ffe3f2;
+      box-shadow: 0 8px 28px rgba(0,0,0,0.4);
+    }
+
+    /* Animations */
+    @keyframes backgroundFlow {0%{background-position:0 50%}50%{background-position:100% 50%}100%{background-position:0 50%}}
+    @keyframes cardIn {to{opacity:1;transform:translateY(0)}}
+    @keyframes shimmer {0%{background-position:0 0}50%{background-position:200% 0}100%{background-position:0 0}}
+    @keyframes floatUp {0%{transform:translateY(100vh);}100%{transform:translateY(-10vh);}}
+    @keyframes tagFloat {0%{transform:translateY(0)}100%{transform:translateY(-5px)}}
+    @keyframes fadeSlide {0%{opacity:0;transform:translateY(-10px);}100%{opacity:1;transform:translateY(0);}}
+  </style>
+</head>
+<body>
+
+<!-- Floating hearts -->
+<div class="floating-hearts">
+  <div class="heart"></div><div class="heart"></div><div class="heart"></div>
+  <div class="heart"></div><div class="heart"></div><div class="heart"></div>
+</div>
+
+<div class="card">
+
+  <!-- Guest Name added -->
+  <div class="guest">💌 DEAR FAMILY 💌</div>
+
+  <div class="tag">WEDDING INVITATION</div>
+
+  <div class="name-script">Ashish</div>
+  <div class="ampersand">WEDS</div>
+  <div class="name-script">Dfigure</div>
+
+  <div class="date-location">
+    On <strong>Sunday, 14 December 2025</strong><br>
+    At <strong>Dream Palace, Jaipur</strong>
+  </div>
+
+  <div class="divider"></div>
+
+  <p class="message">
+    With hearts full of love, we invite you to be a part of this
+    beautiful journey as Ashish & Dfigure begin a new chapter together.
+  </p>
+
+  <div class="cta">
+    <button onclick="alert('You are warmly invited 💖')">View Details</button>
+  </div>
+</div>
+</body>
+</html>
